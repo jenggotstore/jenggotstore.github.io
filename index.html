@@ -175,8 +175,9 @@
     /* LAYAR HP */
     @media (max-width: 599px) {
       .keterangan { flex-direction: column; align-items: stretch; text-align: center; padding: 0 14px 24px; }
-      .rasa img { bottom: 172px; }
-      .rasa::after { bottom: 160px; }
+      /* tinggi botol = sisa ruang antara judul dan nama produk */
+      .rasa img { bottom: 176px; height: min(calc(100% - 400px), 370px); max-width: 70%; }
+      .rasa::after { bottom: 164px; width: 62%; }
       .etalase h1 { top: 124px; }
       nav { flex-wrap: wrap; row-gap: 12px; }
       nav .ruang { height: 45px; }
