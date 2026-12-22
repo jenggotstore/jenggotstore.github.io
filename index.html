@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jenggotstore</title>
-  <meta name="description" content="Matchacih rasa matcha dan taro, Rp 15.000 per botol. Pesan lewat WhatsApp.">
+  <meta name="description" content="Matchacih, thobe, kitab, dan ebook. Pesan lewat WhatsApp.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -33,12 +33,19 @@
 
     /* MENU ATAS */
     nav {
-      position: fixed; inset: 0 0 auto; z-index: 5;
+      position: absolute; inset: 0 0 auto; z-index: 5;
       display: flex; justify-content: space-between; align-items: center;
       padding: 18px clamp(18px, 4vw, 56px);
     }
     nav .logo { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
-    nav .keranjang {
+    nav .tab { display: flex; gap: 4px; }
+    nav .tab a { padding: 10px 16px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+    nav .tab a:hover { background: #ffffff1f; }
+    nav .tab a[aria-current] { background: #ffffff2e; }
+    nav .ruang { width: 118px; }
+    .keranjang {
+      position: fixed; z-index: 6;
+      top: 18px; right: clamp(18px, 4vw, 56px);
       padding: 11px 20px;
       border-radius: 999px;
       background: var(--terang); color: var(--gelap);
@@ -99,6 +106,21 @@
     .taro .tambah { background: var(--ungu-muda); }
     .tambah:hover { background: white; }
 
+    /* KATEGORI LAIN: thobe, kitab, ebook, dan seterusnya */
+    [hidden] { display: none !important; }
+    .kategori { min-height: 100vh; min-height: 100svh; padding: 120px clamp(18px, 4vw, 56px) 64px; }
+    .kategori h1 { font-size: clamp(76px, 17vw, 240px); font-weight: 600; line-height: .9; letter-spacing: -.06em; }
+    .kategori .segera { max-width: 26em; margin: 32px 0 24px; font-size: 20px; }
+    .kategori .tanya { display: inline-block; padding: 15px 26px; border-radius: 999px; background: var(--terang); color: var(--gelap); font-weight: 600; }
+    .daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 48px; }
+    .kartu { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #ffffff1a; }
+    .kartu img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .kartu .info { display: grid; gap: 14px; padding: 20px; margin-top: auto; }
+    .kartu h2 { font-size: 23px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+    .kartu select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #ffffff59; border-radius: 12px; background: transparent; color: inherit; font: inherit; }
+    .kartu option { color: #14170f; }
+    .kartu .tambah { width: 100%; background: var(--terang); }
+
     /* PESANAN */
     .pesanan {
       display: grid; gap: 48px;
@@ -113,7 +135,8 @@
       border-bottom: 1px solid #363b2d;
     }
     .baris h3 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
-    .baris p { color: #b9bdaf; }
+    .baris p, .kosong { color: #b9bdaf; }
+    .kosong { padding: 22px 0; border-bottom: 1px solid #363b2d; }
     .jumlah { display: flex; align-items: center; }
     .jumlah button {
       width: 46px; height: 46px;
@@ -154,7 +177,12 @@
       .keterangan { flex-direction: column; align-items: stretch; text-align: center; padding: 0 14px 24px; }
       .rasa img { bottom: 172px; }
       .rasa::after { bottom: 160px; }
-      .etalase h1 { top: 104px; }
+      .etalase h1 { top: 124px; }
+      nav { flex-wrap: wrap; row-gap: 12px; }
+      nav .ruang { height: 45px; }
+      nav .tab { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; gap: 0; }
+      nav .tab a { padding: 9px 13px; font-size: 15px; }
+      .kategori { padding-top: 150px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -165,12 +193,15 @@
 <body>
 
   <nav>
-    <a class="logo" href="#">Jenggotstore</a>
-    <a class="keranjang" href="#pesanan">Pesanan <span id="isi-keranjang">0</span></a>
+    <a class="logo" href="#matchacih">Jenggotstore</a>
+    <div class="tab" id="tab"></div>
+    <span class="ruang"></span>
   </nav>
+  <a class="keranjang" href="#pesanan" id="tombol-keranjang">Pesanan <span id="isi-keranjang">0</span></a>
 
   <main>
-    <section class="etalase">
+    <!-- TAB MATCHACIH -->
+    <section class="etalase" id="layar-matchacih">
       <h1>matchacih</h1>
 
       <!-- RASA 1 -->
@@ -178,7 +209,7 @@
         <img src="matcha.webp" alt="Botol Matchacih rasa matcha">
         <div class="keterangan">
           <div><h2>Matcha</h2><p>Rp 15.000 / botol</p></div>
-          <button class="tambah" type="button" onclick="ubah('Matcha', 1)" aria-label="Tambah satu botol matcha">Tambah</button>
+          <button class="tambah" type="button" onclick="ubah('matcha', '', 1)" aria-label="Tambah satu botol matcha">Tambah</button>
         </div>
       </article>
 
@@ -187,36 +218,24 @@
         <img src="taro.webp" alt="Botol Matchacih rasa taro">
         <div class="keterangan">
           <div><h2>Taro</h2><p>Rp 15.000 / botol</p></div>
-          <button class="tambah" type="button" onclick="ubah('Taro', 1)" aria-label="Tambah satu botol taro">Tambah</button>
+          <button class="tambah" type="button" onclick="ubah('taro', '', 1)" aria-label="Tambah satu botol taro">Tambah</button>
         </div>
       </article>
     </section>
 
+    <!-- TAB LAINNYA: isinya dibuat otomatis dari daftar "produk" di bawah -->
+    <section class="kategori" id="layar-lain" hidden></section>
+
     <section class="pesanan" id="pesanan">
       <div>
-        <h2>Chill dulu, matchacih dulu.</h2>
-        <p class="kata">Harga spesial menjelang liburan, stok terbatas. Pilih jumlah botolnya, lalu kirim pesananmu lewat WhatsApp.</p>
+        <h2 id="judul-pesanan">Chill dulu, matchacih dulu.</h2>
+        <p class="kata">Semua produk masuk ke satu pesanan. Cek jumlahnya, lalu kirim lewat WhatsApp.</p>
       </div>
 
       <div>
-        <div class="baris">
-          <div><h3>Matcha</h3><p>Rp 15.000</p></div>
-          <div class="jumlah">
-            <button type="button" onclick="ubah('Matcha', -1)" aria-label="Kurangi matcha">−</button>
-            <output id="Matcha">0</output>
-            <button type="button" onclick="ubah('Matcha', 1)" aria-label="Tambah matcha">+</button>
-          </div>
-        </div>
-        <div class="baris">
-          <div><h3>Taro</h3><p>Rp 15.000</p></div>
-          <div class="jumlah">
-            <button type="button" onclick="ubah('Taro', -1)" aria-label="Kurangi taro">−</button>
-            <output id="Taro">0</output>
-            <button type="button" onclick="ubah('Taro', 1)" aria-label="Tambah taro">+</button>
-          </div>
-        </div>
+        <div id="isi-pesanan"></div>
         <div class="total"><span>Total</span><strong id="total" aria-live="polite">Rp 0</strong></div>
-        <!-- Tombol WhatsApp dibuat otomatis dari daftar "penjual" di bawah -->
+        <!-- Tombol WhatsApp juga dibuat otomatis dari daftar "penjual" di bawah -->
         <div class="kontak" id="kontak"></div>
       </div>
     </section>
@@ -225,51 +244,140 @@
   <footer><span>Jenggotstore</span><span>Matchacih diproduksi oleh Humaira Production</span></footer>
 
   <script>
-    // PENGATURAN: ubah harga, nama, dan nomor WhatsApp di sini.
-    // Nomor diawali 62 sebagai pengganti angka 0 di depan.
-    const harga = 15000;
+    /* ============ PENGATURAN: yang perlu kamu ubah cuma bagian ini ============ */
+
+    // Tombol WhatsApp. Nomor diawali 62 sebagai pengganti angka 0 di depan.
     const penjual = [
       { nama: "Ustadzah Mira", nomor: "6285213264586" },
       { nama: "Abu Mu'azah", nomor: "6281215021803" },
     ];
 
-    const pesanan = { Matcha: 0, Taro: 0 };
+    // Tab di bagian atas
+    const kategori = [
+      { id: "matchacih", nama: "Matchacih" },
+      { id: "thobe", nama: "Thobe", warna: "#6a563a" },
+      { id: "kitab", nama: "Kitab", warna: "#5c2527" },
+      { id: "ebook", nama: "Ebook", warna: "#1c4a55" },
+    ];
 
-    // Buat satu tombol WhatsApp untuk setiap penjual
-    const tombol = penjual.map(orang => {
-      const a = document.createElement("a");
-      a.className = "kirim";
-      document.getElementById("kontak").append(a);
+    // Daftar produk. Untuk menambah produk, salin contoh di bawah,
+    // hapus tanda // di depannya, lalu ganti isinya.
+    const produk = [
+      { id: "matcha", kategori: "matchacih", nama: "Matchacih Matcha", harga: 15000 },
+      { id: "taro", kategori: "matchacih", nama: "Matchacih Taro", harga: 15000 },
+
+      // { id: "thobe-putih", kategori: "thobe", nama: "Thobe Putih", harga: 250000, foto: "thobe-putih.jpg", pilihan: ["M", "L", "XL"] },
+      // { id: "kitab-1", kategori: "kitab", nama: "Judul Kitab", harga: 80000, foto: "kitab-1.jpg" },
+    ];
+
+    /* ============ MESIN TOKO: tidak perlu diubah ============ */
+
+    const cari = id => document.getElementById(id);
+    const rupiah = angka => "Rp " + angka.toLocaleString("id-ID");
+    const pesanan = []; // contoh isi: { barang, pilihan, jumlah }
+
+    // Membuat satu elemen HTML
+    function buat(jenis, isi = {}, ...anak) {
+      const el = Object.assign(document.createElement(jenis), isi);
+      el.append(...anak);
+      return el;
+    }
+
+    // Tambah atau kurangi barang di pesanan
+    function ubah(id, pilihan, tambah) {
+      let baris = pesanan.find(b => b.barang.id === id && b.pilihan === pilihan);
+      if (!baris) {
+        baris = { barang: produk.find(p => p.id === id), pilihan, jumlah: 0 };
+        pesanan.push(baris);
+      }
+      baris.jumlah += tambah;
+      if (baris.jumlah <= 0) pesanan.splice(pesanan.indexOf(baris), 1);
+      tampilkanPesanan();
+    }
+
+    const namaLengkap = b => b.barang.nama + (b.pilihan ? " (" + b.pilihan + ")" : "");
+
+    const tombolWA = penjual.map(() => {
+      const a = buat("a", { className: "kirim" });
+      cari("kontak").append(a);
       return a;
     });
 
-    // Dijalankan setiap kali tombol Tambah, + atau − diklik
-    function ubah(rasa, tambah) {
-      pesanan[rasa] = Math.max(0, pesanan[rasa] + tambah);
-      document.getElementById(rasa).textContent = pesanan[rasa];
-      tampilkan();
-    }
+    function tampilkanPesanan() {
+      const jumlah = pesanan.reduce((n, b) => n + b.jumlah, 0);
+      const total = rupiah(pesanan.reduce((n, b) => n + b.jumlah * b.barang.harga, 0));
 
-    // Perbarui total harga dan isi pesan WhatsApp
-    function tampilkan() {
-      const botol = pesanan.Matcha + pesanan.Taro;
-      const total = "Rp " + (botol * harga).toLocaleString("id-ID");
-      const daftar = Object.keys(pesanan)
-        .filter(r => pesanan[r] > 0)
-        .map(r => pesanan[r] + " botol " + r)
-        .join(" dan ");
-      const pesan = "Halo, saya mau pesan Matchacih: " + daftar + ". Total " + total + ".";
+      cari("isi-keranjang").textContent = jumlah;
+      cari("total").textContent = total;
+      cari("isi-pesanan").replaceChildren(...(jumlah ? pesanan.map(b => {
+        const tombol = (tanda, arah, kata) => {
+          const t = buat("button", { type: "button", textContent: tanda, onclick: () => ubah(b.barang.id, b.pilihan, arah) });
+          t.setAttribute("aria-label", kata + " " + namaLengkap(b));
+          return t;
+        };
+        return buat("div", { className: "baris" },
+          buat("div", {}, buat("h3", { textContent: namaLengkap(b) }), buat("p", { textContent: rupiah(b.barang.harga) })),
+          buat("div", { className: "jumlah" }, tombol("−", -1, "Kurangi"), buat("output", { textContent: b.jumlah }), tombol("+", 1, "Tambah")));
+      }) : [buat("p", { className: "kosong", textContent: "Pesananmu masih kosong. Pilih produk dulu di atas." })]));
 
-      document.getElementById("isi-keranjang").textContent = botol;
-      document.getElementById("total").textContent = total;
-
+      const pesan = "Halo, saya mau pesan dari Jenggotstore:\n"
+        + pesanan.map(b => "- " + b.jumlah + " x " + namaLengkap(b)).join("\n")
+        + "\nTotal " + total;
       penjual.forEach((orang, i) => {
-        tombol[i].textContent = (botol ? "Pesan ke " : "Tanya ") + orang.nama;
-        tombol[i].href = "https://wa.me/" + orang.nomor + (botol ? "?text=" + encodeURIComponent(pesan) : "");
+        tombolWA[i].textContent = (jumlah ? "Pesan ke " : "Tanya ") + orang.nama;
+        tombolWA[i].href = "https://wa.me/" + orang.nomor + (jumlah ? "?text=" + encodeURIComponent(pesan) : "");
       });
     }
 
-    tampilkan();
+    // Kartu untuk satu produk
+    function kartu(p) {
+      const info = buat("div", { className: "info" },
+        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: rupiah(p.harga) })));
+      let menu;
+      if (p.pilihan) {
+        menu = buat("select", { id: "pilihan-" + p.id }, ...p.pilihan.map(x => buat("option", { textContent: x })));
+        menu.setAttribute("aria-label", "Pilihan " + p.nama);
+        info.append(menu);
+      }
+      info.append(buat("button", { className: "tambah", type: "button", textContent: "Tambah", onclick: () => ubah(p.id, menu ? menu.value : "", 1) }));
+      const el = buat("article", { className: "kartu" });
+      if (p.foto) el.append(buat("img", { src: p.foto, alt: p.nama }));
+      el.append(info);
+      return el;
+    }
+
+    // Tampilkan tab sesuai alamat, misalnya jenggotstore.pages.dev/#thobe
+    function bukaTab() {
+      const aktif = kategori.find(k => "#" + k.id === location.hash);
+      if (!aktif && location.hash) return; // misalnya #pesanan: tetap di tab yang sama
+      const k = aktif || kategori[0];
+
+      cari("tab").replaceChildren(...kategori.map(x => {
+        const a = buat("a", { href: "#" + x.id, textContent: x.nama });
+        if (x === k) a.setAttribute("aria-current", "page");
+        return a;
+      }));
+
+      const matchacih = k.id === "matchacih";
+      const lain = cari("layar-lain");
+      cari("layar-matchacih").hidden = !matchacih;
+      lain.hidden = matchacih;
+      cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu." : "Pesananmu di Jenggotstore.";
+      if (!matchacih) {
+        const isi = produk.filter(p => p.kategori === k.id);
+        lain.style.background = k.warna;
+        lain.replaceChildren(buat("h1", { textContent: k.nama.toLowerCase() }), ...(isi.length
+          ? [buat("div", { className: "daftar" }, ...isi.map(kartu))]
+          : [buat("p", { className: "segera", textContent: "Segera hadir di Jenggotstore. Mau tanya dulu? Hubungi kami lewat WhatsApp." }),
+             buat("a", { className: "tanya", href: "#pesanan", textContent: "Lihat kontak" })]));
+      }
+      if (aktif) scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    addEventListener("hashchange", bukaTab);
+    if (!kategori.some(k => "#" + k.id === location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    bukaTab();
+    tampilkanPesanan();
   </script>
 </body>
 </html>
