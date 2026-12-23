@@ -37,12 +37,13 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 18px clamp(18px, 4vw, 56px);
     }
-    nav .logo { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+    nav .logo { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.25; }
+    nav .logo span { display: inline-block; white-space: nowrap; }
     nav .tab { display: flex; gap: 4px; }
     nav .tab a { padding: 10px 16px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
     nav .tab a:hover { background: #ffffff1f; }
     nav .tab a[aria-current] { background: #ffffff2e; }
-    nav .ruang { width: 118px; }
+    nav .ruang { flex: 1; min-width: 118px; }
     .keranjang {
       position: fixed; z-index: 6;
       top: 18px; right: clamp(18px, 4vw, 56px);
@@ -64,7 +65,7 @@
       position: absolute; z-index: 1;
       top: clamp(88px, 13vh, 130px); left: 0; right: 0;
       text-align: center;
-      font-size: 21.5vw; font-weight: 600;
+      font-size: 19.5vw; font-weight: 600;
       line-height: .8; letter-spacing: -.065em;
       color: var(--terang);
       pointer-events: none;
@@ -183,9 +184,18 @@
     /* LAYAR LEBAR (laptop) */
     @media (min-width: 860px) {
       .pesanan { grid-template-columns: 1fr 1fr; gap: 80px; }
-      .etalase h1 { font-size: min(17.5vw, 38vh); top: 84px; }
+      .etalase h1 { font-size: min(16.5vw, 38vh); top: 84px; }
       .rasa img { bottom: 96px; height: min(62%, 620px); }
       .rasa::after { bottom: 84px; }
+    }
+    /* TABLET: menu tab turun ke baris kedua */
+    @media (min-width: 600px) and (max-width: 859px) {
+      nav { flex-wrap: wrap; row-gap: 10px; }
+      nav .ruang { height: 45px; }
+      nav .tab { order: 3; width: 100%; justify-content: center; }
+      .etalase h1 { top: 142px; }
+      .rasa img { height: min(52%, 560px); }
+      .kategori { padding-top: 160px; }
     }
     /* LAYAR HP */
     @media (max-width: 599px) {
@@ -193,9 +203,10 @@
       /* tinggi botol = sisa ruang antara judul dan nama produk */
       .rasa img { bottom: 176px; height: min(calc(100% - 400px), 370px); max-width: 70%; }
       .rasa::after { bottom: 164px; width: 62%; }
-      .etalase h1 { top: 124px; }
+      .etalase h1 { top: 136px; }
       nav { flex-wrap: wrap; row-gap: 12px; }
-      nav .ruang { height: 45px; }
+      nav .logo { flex: none; width: calc(100% - 130px); font-size: 15px; }
+      nav .ruang { flex: none; height: 45px; }
       nav .tab { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; gap: 0; }
       nav .tab a { padding: 9px 13px; font-size: 15px; }
       .kategori { padding-top: 150px; }
@@ -209,7 +220,7 @@
 <body>
 
   <nav>
-    <a class="logo" href="#matchacih">Jenggotstore</a>
+    <a class="logo" href="#matchacih"><span>JENGGOTSTORE</span> <span>X HUMAIRA PRODUCTION</span></a>
     <div class="tab" id="tab"></div>
     <span class="ruang"></span>
   </nav>
@@ -218,7 +229,7 @@
   <main>
     <!-- TAB MATCHACIH -->
     <section class="etalase" id="layar-matchacih">
-      <h1>matchacih</h1>
+      <h1>Matchacih!</h1>
 
       <!-- RASA 1 -->
       <article class="rasa matcha">
@@ -244,7 +255,7 @@
 
     <section class="pesanan" id="pesanan">
       <div>
-        <h2 id="judul-pesanan">Chill dulu, matchacih dulu.</h2>
+        <h2 id="judul-pesanan">Chill dulu, matchacih dulu</h2>
         <p class="kata">Semua produk masuk ke satu pesanan. Cek jumlahnya, lalu kirim lewat WhatsApp.</p>
       </div>
 
@@ -414,7 +425,7 @@
       cari("layar-matchacih").hidden = !matchacih;
       lain.hidden = matchacih;
       cari("produsen").hidden = !matchacih;
-      cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu." : "Pesananmu di Jenggotstore.";
+      cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu" : "Pesananmu di Jenggotstore.";
       if (!matchacih) {
         const isi = produk.filter(p => p.kategori === k.id);
         lain.style.background = k.warna;
