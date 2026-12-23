@@ -113,6 +113,7 @@
     .kategori .segera { max-width: 26em; margin: 32px 0 24px; font-size: 20px; }
     .kategori .tanya { display: inline-block; padding: 15px 26px; border-radius: 999px; background: var(--terang); color: var(--gelap); font-weight: 600; }
     .daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 48px; }
+    .kartu .penulis { margin: 4px 0; font-size: 15px; opacity: .85; }
     .kredit { margin-top: 28px; font-size: 15px; }
     .kartu { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #ffffff1a; }
     .kartu img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -130,6 +131,7 @@
       .kartu .info { gap: 12px; padding: 14px; }
       .kartu h2 { font-size: 17px; }
       .kartu .info p { font-size: 15px; }
+      .kartu .info .penulis { font-size: 14px; }
       .kartu .tambah { padding: 0 8px; }
     }
     .kartu .tambah:disabled { padding: 0 8px; font-size: 14px; }
@@ -269,9 +271,9 @@
     // Tab di bagian atas
     const kategori = [
       { id: "matchacih", nama: "Matchacih" },
-      { id: "thobe", nama: "Thobe", warna: "#6a563a" },
-      { id: "kitab", nama: "Kitab", warna: "#5c2527" },
-      { id: "ebook", nama: "Ebook", warna: "#1c4a55" },
+      { id: "thobe", nama: "Thobe", warna: "#6a563a", catatan: "Contoh tampilan. Foto dan produk milik Thobe Studios, belum dijual di sini." },
+      { id: "kitab", nama: "Kitab", warna: "#5c2527", catatan: "Contoh tampilan. Judul, sampul, dan harga hanya contoh, belum dijual di sini." },
+      { id: "ebook", nama: "Ebook", warna: "#1c4a55", catatan: "Contoh tampilan. Judul, sampul, dan harga hanya contoh, belum dijual di sini." },
     ];
 
     // Daftar produk. Untuk menambah produk, salin contoh di bawah,
@@ -291,6 +293,29 @@
       { id: "thobe-armani", kategori: "thobe", nama: "Thobe The Armani V.I", harga: 877000, foto: "contoh-armani.jpg", contoh: true },
       { id: "thobe-kandora", kategori: "thobe", nama: "Thobe Kandora", harga: 687000, foto: "contoh-kandora.jpg", contoh: true },
       { id: "smith-line", kategori: "thobe", nama: "Thobe Smith Line", harga: 687000, foto: "contoh-smith-line.jpg", contoh: true },
+
+      // CONTOH TAMPILAN: judul, sampul, dan harga hanya contoh, belum dijual
+      { id: "kitab-riyadh", kategori: "kitab", nama: "Riyadhus Shalihin", penulis: "Imam an-Nawawi", harga: 120000, foto: "contoh-kitab-riyadh.webp", contoh: true },
+      { id: "kitab-arbain", kategori: "kitab", nama: "Al-Arba'in an-Nawawiyyah", penulis: "Imam an-Nawawi", harga: 35000, foto: "contoh-kitab-arbain.webp", contoh: true },
+      { id: "kitab-bulugh", kategori: "kitab", nama: "Bulughul Maram", penulis: "Ibnu Hajar al-Asqalani", harga: 95000, foto: "contoh-kitab-bulugh.webp", contoh: true },
+      { id: "kitab-jalalain", kategori: "kitab", nama: "Tafsir Jalalain", penulis: "Al-Mahalli dan as-Suyuthi", harga: 150000, foto: "contoh-kitab-jalalain.webp", contoh: true },
+      { id: "kitab-bukhari", kategori: "kitab", nama: "Shahih al-Bukhari", penulis: "Imam al-Bukhari", harga: 350000, foto: "contoh-kitab-bukhari.webp", contoh: true },
+      { id: "kitab-umdah", kategori: "kitab", nama: "Umdatul Ahkam", penulis: "Abdul Ghani al-Maqdisi", harga: 65000, foto: "contoh-kitab-umdah.webp", contoh: true },
+      { id: "kitab-ajurrumiyyah", kategori: "kitab", nama: "Matan al-Ajurrumiyyah", penulis: "Ibnu Ajurrum", harga: 25000, foto: "contoh-kitab-ajurrumiyyah.webp", contoh: true },
+      { id: "kitab-fathul-qarib", kategori: "kitab", nama: "Fathul Qarib", penulis: "Ibnu Qasim al-Ghazzi", harga: 55000, foto: "contoh-kitab-fathul-qarib.webp", contoh: true },
+      { id: "kitab-talim", kategori: "kitab", nama: "Ta'limul Muta'allim", penulis: "Imam az-Zarnuji", harga: 40000, foto: "contoh-kitab-talim.webp", contoh: true },
+      { id: "kitab-syamail", kategori: "kitab", nama: "Asy-Syama'il al-Muhammadiyyah", penulis: "Imam at-Tirmidzi", harga: 75000, foto: "contoh-kitab-syamail.webp", contoh: true },
+
+      { id: "ebook-bahasa-arab", kategori: "ebook", nama: "Bahasa Arab dari Nol", harga: 49000, foto: "contoh-ebook-bahasa-arab.webp", contoh: true },
+      { id: "ebook-umrah", kategori: "ebook", nama: "Panduan Umrah Pertama", harga: 39000, foto: "contoh-ebook-umrah.webp", contoh: true },
+      { id: "ebook-juz-30", kategori: "ebook", nama: "Jurnal Hafalan Juz 30", harga: 29000, foto: "contoh-ebook-juz-30.webp", contoh: true },
+      { id: "ebook-dzikir", kategori: "ebook", nama: "Doa dan Dzikir Harian", harga: 25000, foto: "contoh-ebook-dzikir.webp", contoh: true },
+      { id: "ebook-adab", kategori: "ebook", nama: "Adab Penuntut Ilmu", harga: 35000, foto: "contoh-ebook-adab.webp", contoh: true },
+      { id: "ebook-jualan-wa", kategori: "ebook", nama: "Jualan Pertama lewat WhatsApp", harga: 59000, foto: "contoh-ebook-jualan-wa.webp", contoh: true },
+      { id: "ebook-website", kategori: "ebook", nama: "Website Tanpa Pusing", harga: 69000, foto: "contoh-ebook-website.webp", contoh: true },
+      { id: "ebook-konten-ig", kategori: "ebook", nama: "30 Hari Ide Konten", harga: 49000, foto: "contoh-ebook-konten-ig.webp", contoh: true },
+      { id: "ebook-ramadan", kategori: "ebook", nama: "Rencana Ramadan Keluarga", harga: 35000, foto: "contoh-ebook-ramadan.webp", contoh: true },
+      { id: "ebook-keuangan", kategori: "ebook", nama: "Atur Uang Rumah Tangga", harga: 45000, foto: "contoh-ebook-keuangan.webp", contoh: true },
 
       // { id: "thobe-putih", kategori: "thobe", nama: "Thobe Putih", harga: 250000, foto: "thobe-putih.jpg", pilihan: ["M", "L", "XL"] },
       // { id: "kitab-1", kategori: "kitab", nama: "Judul Kitab", harga: 80000, foto: "kitab-1.jpg" },
@@ -358,7 +383,7 @@
     // Kartu untuk satu produk
     function kartu(p) {
       const info = buat("div", { className: "info" },
-        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: p.harga ? rupiah(p.harga) : "Harga menyusul" })));
+        buat("div", {}, buat("h2", { textContent: p.nama }), ...(p.penulis ? [buat("p", { className: "penulis", textContent: p.penulis })] : []), buat("p", { textContent: p.harga ? rupiah(p.harga) : "Harga menyusul" })));
       let menu;
       if (p.pilihan) {
         menu = buat("select", { id: "pilihan-" + p.id }, ...p.pilihan.map(x => buat("option", { textContent: x })));
@@ -395,7 +420,7 @@
         lain.style.background = k.warna;
         lain.replaceChildren(buat("h1", { textContent: k.nama.toLowerCase() }), ...(isi.length
           ? [buat("div", { className: "daftar" }, ...isi.map(kartu)),
-             ...(isi.some(p => p.contoh) ? [buat("p", { className: "kredit", textContent: "Contoh tampilan. Foto dan produk milik Thobe Studios, belum dijual di sini." })] : [])]
+             ...(isi.some(p => p.contoh) ? [buat("p", { className: "kredit", textContent: k.catatan })] : [])]
           : [buat("p", { className: "segera", textContent: "Segera hadir di Jenggotstore. Mau tanya dulu? Hubungi kami lewat WhatsApp." }),
              buat("a", { className: "tanya", href: "#pesanan", textContent: "Lihat kontak" })]));
       }
