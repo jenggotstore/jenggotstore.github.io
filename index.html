@@ -242,7 +242,7 @@
     </section>
   </main>
 
-  <footer><span>Jenggotstore</span><span>Matchacih diproduksi oleh Humaira Production</span></footer>
+  <footer><span>Jenggotstore</span><span id="produsen">Matchacih diproduksi oleh Humaira Production</span></footer>
 
   <script>
     /* ============ PENGATURAN: yang perlu kamu ubah cuma bagian ini ============ */
@@ -363,6 +363,7 @@
       const lain = cari("layar-lain");
       cari("layar-matchacih").hidden = !matchacih;
       lain.hidden = matchacih;
+      cari("produsen").hidden = !matchacih;
       cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu." : "Pesananmu di Jenggotstore.";
       if (!matchacih) {
         const isi = produk.filter(p => p.kategori === k.id);
