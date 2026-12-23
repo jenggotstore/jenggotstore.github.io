@@ -433,7 +433,7 @@
       if (!matchacih) {
         const isi = produk.filter(p => p.kategori === k.id);
         lain.style.background = k.warna;
-        lain.replaceChildren(buat("h1", { textContent: k.nama.toLowerCase() }), ...(isi.length
+        lain.replaceChildren(buat("h1", { textContent: k.nama }), ...(isi.length
           ? [buat("div", { className: "daftar" }, ...isi.map(kartu)),
              ...(isi.some(p => p.contoh) ? [buat("p", { className: "kredit", textContent: k.catatan })] : [])]
           : [buat("p", { className: "segera", textContent: "Segera hadir di Jenggotstore. Mau tanya dulu? Hubungi kami lewat WhatsApp." }),
