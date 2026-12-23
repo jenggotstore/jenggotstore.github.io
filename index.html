@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Jenggotstore</title>
   <meta name="description" content="Matchacih, thobe, kitab, dan ebook. Pesan lewat WhatsApp.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +121,7 @@
     .kartu select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #ffffff59; border-radius: 12px; background: transparent; color: inherit; font: inherit; }
     .kartu option { color: #14170f; }
     .kartu .tambah { width: 100%; background: var(--terang); }
+    .kartu .tambah:disabled { background: transparent; color: inherit; border: 1px solid #ffffff59; cursor: default; }
 
     /* PESANAN */
     .pesanan {
@@ -267,6 +269,14 @@
       { id: "matcha", kategori: "matchacih", nama: "Matchacih Matcha", harga: 15000 },
       { id: "taro", kategori: "matchacih", nama: "Matchacih Taro", harga: 15000 },
 
+      // CONTOH TAMPILAN: foto dan produk milik Thobe Studios (@thobestudios), belum dijual di sini
+      { id: "thobe-cokelat", kategori: "thobe", nama: "The Essence Thobe Cokelat", harga: 929000, foto: "contoh-cokelat.jpg", contoh: true },
+      { id: "thobe-maroon", kategori: "thobe", nama: "The Essence Thobe Maroon", harga: 929000, foto: "contoh-maroon.jpg", contoh: true },
+      { id: "thobe-olive", kategori: "thobe", nama: "The Essence Thobe Olive", harga: 929000, foto: "contoh-olive.jpg", contoh: true },
+      { id: "thobe-anak", kategori: "thobe", nama: "The Essence Thobe Anak", harga: 629000, foto: "contoh-anak.jpg", contoh: true },
+      { id: "smith-vintage", kategori: "thobe", nama: "Thobe Smith Vintage Hitam", harga: 0, foto: "contoh-vintage.jpg", contoh: true },
+      { id: "smith-stitch", kategori: "thobe", nama: "Thobe Smith Stitch Zipper", harga: 0, foto: "contoh-stitch.jpg", contoh: true },
+
       // { id: "thobe-putih", kategori: "thobe", nama: "Thobe Putih", harga: 250000, foto: "thobe-putih.jpg", pilihan: ["M", "L", "XL"] },
       // { id: "kitab-1", kategori: "kitab", nama: "Judul Kitab", harga: 80000, foto: "kitab-1.jpg" },
     ];
@@ -333,14 +343,14 @@
     // Kartu untuk satu produk
     function kartu(p) {
       const info = buat("div", { className: "info" },
-        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: rupiah(p.harga) })));
+        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: p.harga ? rupiah(p.harga) : "Harga menyusul" })));
       let menu;
       if (p.pilihan) {
         menu = buat("select", { id: "pilihan-" + p.id }, ...p.pilihan.map(x => buat("option", { textContent: x })));
         menu.setAttribute("aria-label", "Pilihan " + p.nama);
         info.append(menu);
       }
-      info.append(buat("button", { className: "tambah", type: "button", textContent: "Tambah", onclick: () => ubah(p.id, menu ? menu.value : "", 1) }));
+      info.append(buat("button", { className: "tambah", type: "button", disabled: !!p.contoh, textContent: p.contoh ? "Contoh, belum dijual" : "Tambah", onclick: () => ubah(p.id, menu ? menu.value : "", 1) }));
       const el = buat("article", { className: "kartu" });
       if (p.foto) el.append(buat("img", { src: p.foto, alt: p.nama }));
       el.append(info);
