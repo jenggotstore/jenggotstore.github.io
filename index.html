@@ -276,7 +276,7 @@
     </section>
   </main>
 
-  <footer><span>Jenggotstore</span><span id="produsen">Matchacih diproduksi oleh Humaira Production</span></footer>
+  <footer><span>Jenggotstore x Humaira Production</span><span id="produsen">Matchacih diproduksi oleh Humaira Production</span></footer>
 
   <script>
     /* ============ PENGATURAN: yang perlu kamu ubah cuma bagian ini ============ */
@@ -391,7 +391,7 @@
           buat("div", { className: "jumlah" }, tombol("−", -1, "Kurangi"), buat("output", { textContent: b.jumlah }), tombol("+", 1, "Tambah")));
       }) : [buat("p", { className: "kosong", textContent: "Pesananmu masih kosong. Pilih produk dulu di atas." })]));
 
-      const pesan = "Halo, saya mau pesan dari Jenggotstore:\n"
+      const pesan = "Halo, saya mau pesan dari Jenggotstore x Humaira Production:\n"
         + pesanan.map(b => "- " + b.jumlah + " x " + namaLengkap(b)).join("\n")
         + "\nTotal " + total;
       penjual.forEach((orang, i) => {
@@ -434,7 +434,7 @@
       cari("layar-matchacih").hidden = !matchacih;
       lain.hidden = matchacih;
       cari("produsen").hidden = !matchacih;
-      cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu" : "Pesananmu di Jenggotstore.";
+      cari("judul-pesanan").textContent = matchacih ? "Chill dulu, matchacih dulu" : "Pesananmu di Jenggotstore x\u00a0Humaira Production";
       if (!matchacih) {
         const isi = produk.filter(p => p.kategori === k.id);
         lain.style.background = k.warna;
