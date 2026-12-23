@@ -19,6 +19,9 @@
       --terang: #f6f5ef;
     }
 
+    /* Font untuk nama toko dan judul besar */
+    @font-face { font-family: "Playpen Sans"; font-weight: 600; font-display: swap; src: url("playpen-sans.woff2") format("woff2"); }
+
     * { box-sizing: border-box; margin: 0; min-width: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -37,7 +40,8 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 18px clamp(18px, 4vw, 56px);
     }
-    nav .logo { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.25; }
+    nav .logo, .etalase h1, .kategori h1 { font-family: "Playpen Sans", "Hanken Grotesk", sans-serif; }
+    nav .logo { flex: 1; font-size: 18px; font-weight: 600; line-height: 1.2; }
     nav .logo span { display: inline-block; white-space: nowrap; }
     nav .tab { display: flex; gap: 4px; }
     nav .tab a { padding: 10px 16px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
@@ -65,8 +69,8 @@
       position: absolute; z-index: 1;
       top: clamp(88px, 13vh, 130px); left: 0; right: 0;
       text-align: center;
-      font-size: 19.5vw; font-weight: 600;
-      line-height: .8; letter-spacing: -.065em;
+      font-size: 16.8vw; font-weight: 600;
+      line-height: .8; letter-spacing: -.04em;
       color: var(--terang);
       pointer-events: none;
     }
@@ -110,7 +114,7 @@
     /* KATEGORI LAIN: thobe, kitab, ebook, dan seterusnya */
     [hidden] { display: none !important; }
     .kategori { min-height: 100vh; min-height: 100svh; padding: 120px clamp(18px, 4vw, 56px) 64px; }
-    .kategori h1 { font-size: clamp(76px, 17vw, 240px); font-weight: 600; line-height: .9; letter-spacing: -.06em; }
+    .kategori h1 { font-size: clamp(68px, 14.5vw, 205px); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
     .kategori .segera { max-width: 26em; margin: 32px 0 24px; font-size: 20px; }
     .kategori .tanya { display: inline-block; padding: 15px 26px; border-radius: 999px; background: var(--terang); color: var(--gelap); font-weight: 600; }
     .daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 48px; }
@@ -184,7 +188,7 @@
     /* LAYAR LEBAR (laptop) */
     @media (min-width: 860px) {
       .pesanan { grid-template-columns: 1fr 1fr; gap: 80px; }
-      .etalase h1 { font-size: min(16.5vw, 38vh); top: 84px; }
+      .etalase h1 { font-size: min(14.2vw, 33vh); top: 84px; }
       .rasa img { bottom: 96px; height: min(62%, 620px); }
       .rasa::after { bottom: 84px; }
     }
@@ -205,7 +209,7 @@
       .rasa::after { bottom: 164px; width: 62%; }
       .etalase h1 { top: 136px; }
       nav { flex-wrap: wrap; row-gap: 12px; }
-      nav .logo { flex: none; width: calc(100% - 130px); font-size: 15px; }
+      nav .logo { flex: none; width: calc(100% - 130px); font-size: 15.5px; }
       nav .ruang { flex: none; height: 45px; }
       nav .tab { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; gap: 0; }
       nav .tab a { padding: 9px 13px; font-size: 15px; }
@@ -220,7 +224,7 @@
 <body>
 
   <nav>
-    <a class="logo" href="#matchacih"><span>JENGGOTSTORE</span> <span>X HUMAIRA PRODUCTION</span></a>
+    <a class="logo" href="#matchacih"><span>Jenggotstore</span> <span>x Humaira Production</span></a>
     <div class="tab" id="tab"></div>
     <span class="ruang"></span>
   </nav>
