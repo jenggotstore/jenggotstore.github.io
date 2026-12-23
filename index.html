@@ -113,13 +113,26 @@
     .kategori .segera { max-width: 26em; margin: 32px 0 24px; font-size: 20px; }
     .kategori .tanya { display: inline-block; padding: 15px 26px; border-radius: 999px; background: var(--terang); color: var(--gelap); font-weight: 600; }
     .daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 48px; }
+    .kredit { margin-top: 28px; font-size: 15px; }
     .kartu { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #ffffff1a; }
     .kartu img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-    .kartu .info { display: grid; gap: 14px; padding: 20px; margin-top: auto; }
+    .kartu .info { display: grid; gap: 14px; padding: 20px; flex: 1; align-content: space-between; }
     .kartu h2 { font-size: 23px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
     .kartu select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #ffffff59; border-radius: 12px; background: transparent; color: inherit; font: inherit; }
     .kartu option { color: #14170f; }
     .kartu .tambah { width: 100%; background: var(--terang); }
+    .kartu .tambah:disabled { background: transparent; color: inherit; border: 1px solid #ffffff59; cursor: default; }
+
+    @media (min-width: 1100px) { .daftar { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 600px) {
+      .daftar { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+      .kartu { border-radius: 18px; }
+      .kartu .info { gap: 12px; padding: 14px; }
+      .kartu h2 { font-size: 17px; }
+      .kartu .info p { font-size: 15px; }
+      .kartu .tambah { padding: 0 8px; }
+    }
+    .kartu .tambah:disabled { padding: 0 8px; font-size: 14px; }
 
     /* PESANAN */
     .pesanan {
@@ -267,6 +280,18 @@
       { id: "matcha", kategori: "matchacih", nama: "Matchacih Matcha", harga: 15000 },
       { id: "taro", kategori: "matchacih", nama: "Matchacih Taro", harga: 15000 },
 
+      // CONTOH TAMPILAN: foto dan produk milik Thobe Studios (@thobestudios), belum dijual di sini
+      { id: "thobe-cokelat", kategori: "thobe", nama: "The Essence Thobe Cokelat", harga: 929000, foto: "contoh-cokelat.jpg", contoh: true },
+      { id: "thobe-maroon", kategori: "thobe", nama: "The Essence Thobe Maroon", harga: 929000, foto: "contoh-maroon.jpg", contoh: true },
+      { id: "thobe-olive", kategori: "thobe", nama: "The Essence Thobe Olive", harga: 929000, foto: "contoh-olive.jpg", contoh: true },
+      { id: "thobe-anak", kategori: "thobe", nama: "The Essence Thobe Anak", harga: 629000, foto: "contoh-anak.jpg", contoh: true },
+      { id: "smith-vintage", kategori: "thobe", nama: "Thobe Smith Vintage Hitam", harga: 617000, foto: "contoh-vintage.jpg", contoh: true },
+      { id: "smith-stitch", kategori: "thobe", nama: "Thobe Smith Stitch Zipper", harga: 687000, foto: "contoh-stitch.jpg", contoh: true },
+      { id: "thobe-lumiere", kategori: "thobe", nama: "Thobe Lumiere Putih", harga: 687000, foto: "contoh-lumiere.jpg", contoh: true },
+      { id: "thobe-armani", kategori: "thobe", nama: "Thobe The Armani V.I", harga: 877000, foto: "contoh-armani.jpg", contoh: true },
+      { id: "thobe-kandora", kategori: "thobe", nama: "Thobe Kandora", harga: 687000, foto: "contoh-kandora.jpg", contoh: true },
+      { id: "smith-line", kategori: "thobe", nama: "Thobe Smith Line", harga: 687000, foto: "contoh-smith-line.jpg", contoh: true },
+
       // { id: "thobe-putih", kategori: "thobe", nama: "Thobe Putih", harga: 250000, foto: "thobe-putih.jpg", pilihan: ["M", "L", "XL"] },
       // { id: "kitab-1", kategori: "kitab", nama: "Judul Kitab", harga: 80000, foto: "kitab-1.jpg" },
     ];
@@ -333,14 +358,14 @@
     // Kartu untuk satu produk
     function kartu(p) {
       const info = buat("div", { className: "info" },
-        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: rupiah(p.harga) })));
+        buat("div", {}, buat("h2", { textContent: p.nama }), buat("p", { textContent: p.harga ? rupiah(p.harga) : "Harga menyusul" })));
       let menu;
       if (p.pilihan) {
         menu = buat("select", { id: "pilihan-" + p.id }, ...p.pilihan.map(x => buat("option", { textContent: x })));
         menu.setAttribute("aria-label", "Pilihan " + p.nama);
         info.append(menu);
       }
-      info.append(buat("button", { className: "tambah", type: "button", textContent: "Tambah", onclick: () => ubah(p.id, menu ? menu.value : "", 1) }));
+      info.append(buat("button", { className: "tambah", type: "button", disabled: !!p.contoh, textContent: p.contoh ? "Belum dijual" : "Tambah", onclick: () => ubah(p.id, menu ? menu.value : "", 1) }));
       const el = buat("article", { className: "kartu" });
       if (p.foto) el.append(buat("img", { src: p.foto, alt: p.nama }));
       el.append(info);
@@ -369,7 +394,8 @@
         const isi = produk.filter(p => p.kategori === k.id);
         lain.style.background = k.warna;
         lain.replaceChildren(buat("h1", { textContent: k.nama.toLowerCase() }), ...(isi.length
-          ? [buat("div", { className: "daftar" }, ...isi.map(kartu))]
+          ? [buat("div", { className: "daftar" }, ...isi.map(kartu)),
+             ...(isi.some(p => p.contoh) ? [buat("p", { className: "kredit", textContent: "Contoh tampilan. Foto dan produk milik Thobe Studios, belum dijual di sini." })] : [])]
           : [buat("p", { className: "segera", textContent: "Segera hadir di Jenggotstore. Mau tanya dulu? Hubungi kami lewat WhatsApp." }),
              buat("a", { className: "tanya", href: "#pesanan", textContent: "Lihat kontak" })]));
       }
